@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>TestCraft Pro - Progress</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "spacing": {
+                "xs": "0.25rem",
+                "sm": "0.5rem",
+                "md": "1rem",
+                "lg": "1.5rem",
+                "xl": "2rem",
+                "2xl": "3rem",
+                "3xl": "4rem",
+                "4xl": "6rem"
+              },
+              "fontFamily": {
+                "body-md": ["Inter", "sans-serif"]
+              },
+              "colors": {
+                "surface-variant": "#36343a", "secondary-container": "#4d4465", "on-tertiary-fixed": "#241a00",
+                "background": "#141218", "surface-tint": "#cfbcff", "error": "#ffb4ab",
+                "inverse-on-surface": "#322f35", "surface-dim": "#141218", "on-primary-container": "#e0d2ff",
+                "surface-container-high": "#2b292f", "on-error-container": "#ffdad6", "surface-bright": "#3b383e",
+                "surface-container-low": "#1d1b20", "inverse-primary": "#6750a4", "on-secondary-container": "#bfb2da",
+                "surface-container-highest": "#36343a", "on-primary": "#381e72", "primary-fixed": "#e9ddff",
+                "tertiary": "#e7c365", "outline": "#948e9c", "secondary-fixed": "#e9ddff",
+                "on-secondary-fixed-variant": "#4b4263", "on-surface-variant": "#cbc4d2", "tertiary-fixed-dim": "#e7c365",
+                "outline-variant": "#494551", "on-primary-fixed-variant": "#4f378a", "on-secondary-fixed": "#1f1635",
+                "inverse-surface": "#e6e0e9", "on-error": "#690005", "error-container": "#93000a",
+                "on-background": "#e6e0e9", "on-secondary": "#342b4b", "on-surface": "#e6e0e9",
+                "surface-container-lowest": "#0f0d13", "surface-container": "#211f24", "on-tertiary": "#3e2e00",
+                "tertiary-fixed": "#ffdf93", "on-tertiary-container": "#503d00", "on-primary-fixed": "#22005d",
+                "tertiary-container": "#c9a74d", "primary-container": "#6750a4", "primary-fixed-dim": "#cfbcff",
+                "surface": "#141218", "on-tertiary-fixed-variant": "#594400", "primary": "#cfbcff",
+                "secondary": "#cdc0e9", "secondary-fixed-dim": "#cdc0e9"
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        @keyframes pulse-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .animate-spin { animation: spin 1s linear infinite; }
+        
+        /* Animated Background Mesh */
+        .bg-mesh {
+            background-color: #09090b;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(103, 80, 164, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(56, 30, 114, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(167, 243, 208, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(207, 188, 255, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Animated Blob */
+        .blob {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: linear-gradient(to right, rgba(207, 188, 255, 0.05), rgba(167, 243, 208, 0.05));
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: move 20s infinite alternate;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes move {
+            from { transform: translate(-200px, -200px) scale(1); }
+            to { transform: translate(200px, 200px) scale(1.2); }
+        }
+        
+        /* Custom Scrollbar for activity feed */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-mesh text-on-background min-h-screen flex font-body-md overflow-x-hidden">
+    <div class="blob top-0 left-0"></div>
+    <div class="blob bottom-0 right-0" style="animation-delay: -10s; background: linear-gradient(to right, rgba(103, 80, 164, 0.05), rgba(231, 195, 101, 0.05));"></div>
+    <!-- SideNavBar -->
+    <nav class="bg-[#09090b]/60 backdrop-blur-3xl fixed left-0 top-0 h-screen w-[280px] border-r border-white/10 shadow-2xl flex flex-col p-xl z-50">
+        <div class="mb-2xl flex items-center gap-md">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-inverse-primary flex items-center justify-center shadow-[0_0_20px_rgba(207,188,255,0.4)]">
+                <span class="material-symbols-outlined text-black font-bold">science</span>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black text-white tracking-tighter">TestCraft</h1>
+                <p class="text-[10px] text-emerald-400 font-bold uppercase tracking-widest mt-0.5">Pro Edition V2</p>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col gap-sm">
+            <a class="text-on-surface-variant hover:text-white hover:bg-white/5 flex items-center gap-md px-lg py-md rounded-xl transition-all" href="index.html">
+                <span class="material-symbols-outlined text-[22px]">home</span>
+                Home
+            </a>
+            <a class="bg-white/10 text-white rounded-xl font-bold flex items-center gap-md px-lg py-md border border-white/10 shadow-inner" href="progress.html">
+                <span class="material-symbols-outlined icon-fill text-[22px] text-primary">dashboard</span>
+                Dashboard
+            </a>
+            <a class="text-on-surface-variant hover:text-white hover:bg-white/5 flex items-center gap-md px-lg py-md rounded-xl transition-all" href="results.html">
+                <span class="material-symbols-outlined text-[22px]">assessment</span>
+                Reports
+            </a>
+        </div>
+        <div class="mt-auto border-t border-white/10 pt-xl">
+            <div class="bg-gradient-to-r from-primary/10 to-transparent p-md rounded-xl border border-primary/20 flex flex-col gap-xs">
+                <div class="flex items-center gap-sm text-primary font-bold text-sm">
+                    <span class="material-symbols-outlined text-[16px]">bolt</span>
+                    Watsonx AI
+                </div>
+                <p class="text-xs text-on-surface-variant leading-relaxed">Powered by IBM Granite-3-8b-instruct</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-[280px] flex flex-col min-h-screen">
+        <header class="bg-[#09090b]/40 backdrop-blur-2xl sticky top-0 z-50 border-b border-white/5 flex justify-between items-center h-20 px-2xl">
+            <h2 class="text-2xl font-bold text-white tracking-tight">Test Generation Progress</h2>
+            <div class="flex items-center gap-sm bg-white/5 px-md py-sm rounded-lg border border-white/10">
+                <span class="material-symbols-outlined text-primary text-[18px]">memory</span>
+                <span id="sessionId" class="text-sm text-white font-mono"></span>
+            </div>
+        </header>
+
+        <main class="flex-1 p-xl">
+            <div class="max-w-5xl mx-auto">
+                <!-- Status Card -->
+                <div class="bg-surface-container-lowest/40 backdrop-blur-xl border border-white/10 rounded-3xl p-2xl mb-xl shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="flex items-center justify-between mb-2xl relative z-10">
+                        <div class="flex items-center gap-xl">
+                            <div class="bg-gradient-to-br from-primary to-inverse-primary p-lg rounded-2xl pulse-glow shadow-[0_0_30px_rgba(207,188,255,0.3)]">
+                                <span class="material-symbols-outlined text-black text-[40px] animate-spin font-black">autorenew</span>
+                            </div>
+                            <div>
+                                <h2 id="currentPhase" class="text-4xl font-black mb-xs text-white">Initializing...</h2>
+                                <p id="phaseDescription" class="text-lg text-primary/80">Setting up test generation environment</p>
+                            </div>
+                        </div>
+                        <div class="text-right bg-white/5 p-lg rounded-2xl border border-white/10">
+                            <div id="progressPercent" class="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-400">0%</div>
+                            <div id="elapsedTime" class="text-md text-on-surface-variant mt-sm font-mono tracking-widest">0:00</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-surface-container/50 h-4 rounded-full overflow-hidden border border-white/5 relative z-10">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-primary via-emerald-400 to-primary transition-all duration-500 relative" style="width: 0%">
+                            <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Activity Feed -->
+                <div class="bg-surface-container-lowest/40 backdrop-blur-xl border border-white/10 rounded-3xl p-xl mb-xl shadow-2xl">
+                    <h3 class="text-xl font-bold mb-lg flex items-center gap-md text-white px-md">
+                        <span class="material-symbols-outlined text-primary bg-primary/10 p-sm rounded-lg">timeline</span>
+                        Live Activity
+                    </h3>
+                    <div id="activityFeed" class="space-y-sm max-h-[300px] overflow-y-auto px-md pb-md custom-scrollbar">
+                        <!-- Activity items will be added here -->
+                    </div>
+                </div>
+
+                <!-- Current Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-xl">
+                    <div class="bg-surface-container-lowest/40 backdrop-blur-xl border border-white/10 rounded-2xl p-xl shadow-xl hover:-translate-y-1 transition-transform">
+                        <div class="flex items-center gap-md mb-md">
+                            <div class="bg-primary/10 p-sm rounded-lg">
+                                <span class="material-symbols-outlined text-primary">description</span>
+                            </div>
+                            <span class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Analyzed</span>
+                        </div>
+                        <div id="filesAnalyzed" class="text-4xl font-black text-white">0</div>
+                    </div>
+                    <div class="bg-surface-container-lowest/40 backdrop-blur-xl border border-white/10 rounded-2xl p-xl shadow-xl hover:-translate-y-1 transition-transform">
+                        <div class="flex items-center gap-md mb-md">
+                            <div class="bg-emerald-500/10 p-sm rounded-lg">
+                                <span class="material-symbols-outlined text-emerald-400">check_circle</span>
+                            </div>
+                            <span class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Generated</span>
+                        </div>
+                        <div id="testsGenerated" class="text-4xl font-black text-white">0</div>
+                    </div>
+                    <div class="bg-surface-container-lowest/40 backdrop-blur-xl border border-white/10 rounded-2xl p-xl shadow-xl hover:-translate-y-1 transition-transform">
+                        <div class="flex items-center gap-md mb-md">
+                            <div class="bg-tertiary/10 p-sm rounded-lg">
+                                <span class="material-symbols-outlined text-tertiary">auto_fix_high</span>
+                            </div>
+                            <span class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Auto-Fixes</span>
+                        </div>
+                        <div id="autoFixes" class="text-4xl font-black text-white">0</div>
+                    </div>
+                    <div class="bg-surface-container-lowest/40 backdrop-blur-xl border border-white/10 rounded-2xl p-xl shadow-xl hover:-translate-y-1 transition-transform">
+                        <div class="flex items-center gap-md mb-md">
+                            <div class="bg-blue-400/10 p-sm rounded-lg">
+                                <span class="material-symbols-outlined text-blue-400">bolt</span>
+                            </div>
+                            <span class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">API Calls</span>
+                        </div>
+                        <div id="bobCalls" class="text-4xl font-black text-white">0</div>
+                    </div>
+                </div>
+
+                <!-- Error Display -->
+                <div id="errorDisplay" class="hidden mt-xl bg-red-500/10 border border-red-500/20 rounded-xl p-xl">
+                    <div class="flex items-start gap-md">
+                        <span class="material-symbols-outlined text-red-400 text-[32px]">error</span>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-semibold text-red-400 mb-sm">Generation Failed</h3>
+                            <p id="errorMessage" class="text-on-surface-variant"></p>
+                            <button onclick="window.location.href='index.html'" class="mt-lg bg-red-500/20 text-red-400 px-lg py-md rounded-lg hover:bg-red-500/30 transition-all">
+                                Try Again
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="progress.js"></script>
+</body>
+</html>

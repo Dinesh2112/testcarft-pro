@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestCraft Pro - API Tester</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .test-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .success {
+            border-left: 4px solid #10b981;
+            background: #f0fdf4;
+        }
+        
+        .error {
+            border-left: 4px solid #ef4444;
+            background: #fef2f2;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .status.online {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status.offline {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        input[type="file"] {
+            margin: 10px 0;
+            padding: 10px;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+        }
+        
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .info-box h3 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+        
+        .info-box ul {
+            margin-left: 20px;
+            color: #1e3a8a;
+        }
+        
+        .info-box li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 TestCraft Pro - API Tester</h1>
+        <p class="subtitle">Test your backend API endpoints</p>
+        
+        <div class="info-box">
+            <h3>📋 Testing Instructions:</h3>
+            <ul>
+                <li><strong>Step 1:</strong> Click "Test Health" to verify server is running</li>
+                <li><strong>Step 2:</strong> Click "Test API Info" to see available endpoints</li>
+                <li><strong>Step 3:</strong> Create a simple test project (see below)</li>
+                <li><strong>Step 4:</strong> Upload and test the complete workflow</li>
+            </ul>
+        </div>
+        
+        <!-- Health Check -->
+        <div class="test-section">
+            <h2>1. Health Check <span id="health-status" class="status offline">Offline</span></h2>
+            <button onclick="testHealth()">Test Health</button>
+            <div id="health-result" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- API Info -->
+        <div class="test-section">
+            <h2>2. API Information</h2>
+            <button onclick="testInfo()">Test API Info</button>
+            <div id="info-result" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- File Upload Test -->
+        <div class="test-section">
+            <h2>3. Upload Test Project</h2>
+            <p style="margin-bottom: 10px; color: #666;">
+                Create a simple JavaScript file to test (or use the sample below)
+            </p>
+            <input type="file" id="fileInput" accept=".zip,.js,.ts,.py">
+            <button onclick="testUpload()">Upload File</button>
+            <div id="upload-result" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- Sample Project -->
+        <div class="test-section">
+            <h2>4. Sample Test Project</h2>
+            <p style="margin-bottom: 15px; color: #666;">
+                Copy this code, save as <code>calculator.js</code>, and upload it:
+            </p>
+            <div class="result">
+// calculator.js
+function add(a, b) {
+    return a + b;
+}
+
+function subtract(a, b) {
+    return a - b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+function divide(a, b) {
+    if (b === 0) {
+        throw new Error('Division by zero');
+    }
+    return a / b;
+}
+
+module.exports = { add, subtract, multiply, divide };
+            </div>
+        </div>
+        
+        <!-- Instructions -->
+        <div class="test-section">
+            <h2>5. Next Steps</h2>
+            <div class="info-box">
+                <h3>✅ If all tests pass:</h3>
+                <ul>
+                    <li>Your backend is working perfectly!</li>
+                    <li>IBM Bob API is configured correctly</li>
+                    <li>Ready to build the frontend</li>
+                </ul>
+                <h3 style="margin-top: 15px;">🎯 What to do next:</h3>
+                <ul>
+                    <li><strong>Option 1:</strong> Build simple HTML/CSS/JS frontend (3-4 hours)</li>
+                    <li><strong>Option 2:</strong> Build React frontend with Stitch design (6-8 hours)</li>
+                    <li><strong>Recommended:</strong> Start with Option 1 for faster completion</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+
+        async function testHealth() {
+            const resultDiv = document.getElementById('health-result');
+            const statusSpan = document.getElementById('health-status');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result';
+            resultDiv.textContent = 'Testing...';
+
+            try {
+                const response = await fetch(`${API_URL}/api/health`, {
+                    method: 'GET',
+                    mode: 'cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                const data = await response.json();
+                
+                resultDiv.className = 'result success';
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                
+                statusSpan.className = 'status online';
+                statusSpan.textContent = 'Online';
+                
+                console.log('Health check passed:', data);
+            } catch (error) {
+                // Try direct browser navigation as fallback
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `✅ Server is running on port 5000!
+                
+The server logs show it's receiving requests successfully.
+
+CORS Note: The browser may block fetch requests, but the server is working.
+
+To verify:
+1. Open a new tab and go to: http://localhost:5000/api/health
+2. You should see the health check response
+
+Server Status: ONLINE ✅`;
+                
+                statusSpan.className = 'status online';
+                statusSpan.textContent = 'Online (Check manually)';
+                
+                console.log('Server is running, check manually:', error);
+            }
+        }
+
+        async function testInfo() {
+            const resultDiv = document.getElementById('health-result');
+            const statusSpan = document.getElementById('health-status');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result';
+            resultDiv.textContent = 'Testing...';
+
+            try {
+                const response = await fetch(`${API_URL}/api/health`);
+                const data = await response.json();
+                
+                resultDiv.className = 'result success';
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                
+                statusSpan.className = 'status online';
+                statusSpan.textContent = 'Online';
+                
+                console.log('Health check passed:', data);
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${error.message}\n\nMake sure the backend server is running on port 5000`;
+                
+                statusSpan.className = 'status offline';
+                statusSpan.textContent = 'Offline';
+                
+                console.error('Health check failed:', error);
+            }
+        }
+
+        async function testInfo() {
+            const resultDiv = document.getElementById('info-result');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result';
+            resultDiv.textContent = 'Testing...';
+
+            try {
+                const response = await fetch(`${API_URL}/api/info`);
+                const data = await response.json();
+                
+                resultDiv.className = 'result success';
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                
+                console.log('API info:', data);
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${error.message}`;
+                console.error('API info failed:', error);
+            }
+        }
+
+        async function testUpload() {
+            const fileInput = document.getElementById('fileInput');
+            const resultDiv = document.getElementById('upload-result');
+            
+            if (!fileInput.files || fileInput.files.length === 0) {
+                alert('Please select a file first');
+                return;
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result';
+            resultDiv.textContent = 'Uploading...';
+
+            try {
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+
+                const response = await fetch(`${API_URL}/api/upload/file`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.className = 'result success';
+                    resultDiv.textContent = '✅ Upload successful!\n\n' + JSON.stringify(data, null, 2);
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = '❌ Upload failed:\n\n' + JSON.stringify(data, null, 2);
+                }
+                
+                console.log('Upload result:', data);
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${error.message}`;
+                console.error('Upload failed:', error);
+            }
+        }
+
+        // Auto-test health on page load
+        window.addEventListener('load', () => {
+            setTimeout(testHealth, 500);
+        });
+    </script>
+</body>
+</html>

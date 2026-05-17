@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>TestCraft Pro - Upload Project</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "spacing": {
+                "xs": "0.25rem",
+                "sm": "0.5rem",
+                "md": "1rem",
+                "lg": "1.5rem",
+                "xl": "2rem",
+                "2xl": "3rem",
+                "3xl": "4rem",
+                "4xl": "6rem"
+              },
+              "fontFamily": {
+                "body-md": ["Inter", "sans-serif"]
+              },
+              "colors": {
+                "surface-variant": "#36343a", "secondary-container": "#4d4465", "on-tertiary-fixed": "#241a00",
+                "background": "#141218", "surface-tint": "#cfbcff", "error": "#ffb4ab",
+                "inverse-on-surface": "#322f35", "surface-dim": "#141218", "on-primary-container": "#e0d2ff",
+                "surface-container-high": "#2b292f", "on-error-container": "#ffdad6", "surface-bright": "#3b383e",
+                "surface-container-low": "#1d1b20", "inverse-primary": "#6750a4", "on-secondary-container": "#bfb2da",
+                "surface-container-highest": "#36343a", "on-primary": "#381e72", "primary-fixed": "#e9ddff",
+                "tertiary": "#e7c365", "outline": "#948e9c", "secondary-fixed": "#e9ddff",
+                "on-secondary-fixed-variant": "#4b4263", "on-surface-variant": "#cbc4d2", "tertiary-fixed-dim": "#e7c365",
+                "outline-variant": "#494551", "on-primary-fixed-variant": "#4f378a", "on-secondary-fixed": "#1f1635",
+                "inverse-surface": "#e6e0e9", "on-error": "#690005", "error-container": "#93000a",
+                "on-background": "#e6e0e9", "on-secondary": "#342b4b", "on-surface": "#e6e0e9",
+                "surface-container-lowest": "#0f0d13", "surface-container": "#211f24", "on-tertiary": "#3e2e00",
+                "tertiary-fixed": "#ffdf93", "on-tertiary-container": "#503d00", "on-primary-fixed": "#22005d",
+                "tertiary-container": "#c9a74d", "primary-container": "#6750a4", "primary-fixed-dim": "#cfbcff",
+                "surface": "#141218", "on-tertiary-fixed-variant": "#594400", "primary": "#cfbcff",
+                "secondary": "#cdc0e9", "secondary-fixed-dim": "#cdc0e9"
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        .drop-zone { transition: all 0.3s ease; }
+        
+        /* Animated Background Mesh */
+        .bg-mesh {
+            background-color: #09090b;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(103, 80, 164, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(56, 30, 114, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(167, 243, 208, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(207, 188, 255, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Animated Blob */
+        .blob {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: linear-gradient(to right, rgba(207, 188, 255, 0.05), rgba(167, 243, 208, 0.05));
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: move 20s infinite alternate;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes move {
+            from { transform: translate(-200px, -200px) scale(1); }
+            to { transform: translate(200px, 200px) scale(1.2); }
+        }
+    </style>
+</head>
+<body class="bg-mesh text-on-background min-h-screen font-body-md overflow-y-auto overflow-x-hidden">
+    <div class="blob top-0 left-0"></div>
+    <div class="blob bottom-0 right-0" style="animation-delay: -10s; background: linear-gradient(to right, rgba(103, 80, 164, 0.05), rgba(231, 195, 101, 0.05));"></div>
+    <!-- SideNavBar -->
+    <nav class="bg-[#09090b]/60 backdrop-blur-3xl fixed left-0 top-0 h-screen w-[280px] border-r border-white/10 shadow-2xl flex flex-col p-xl z-50">
+        <div class="mb-2xl flex items-center gap-md">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-inverse-primary flex items-center justify-center shadow-[0_0_20px_rgba(207,188,255,0.4)]">
+                <span class="material-symbols-outlined text-black font-bold">science</span>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black text-white tracking-tighter">TestCraft</h1>
+                <p class="text-[10px] text-emerald-400 font-bold uppercase tracking-widest mt-0.5">Pro Edition V2</p>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col gap-sm">
+            <a class="bg-white/10 text-white rounded-xl font-bold flex items-center gap-md px-lg py-md border border-white/10 shadow-inner" href="index.html">
+                <span class="material-symbols-outlined icon-fill text-[22px] text-primary">home</span>
+                Home
+            </a>
+            <a class="text-on-surface-variant hover:text-white hover:bg-white/5 flex items-center gap-md px-lg py-md rounded-xl transition-all" href="progress.html">
+                <span class="material-symbols-outlined text-[22px]">dashboard</span>
+                Dashboard
+            </a>
+            <a class="text-on-surface-variant hover:text-white hover:bg-white/5 flex items-center gap-md px-lg py-md rounded-xl transition-all" href="results.html">
+                <span class="material-symbols-outlined text-[22px]">assessment</span>
+                Reports
+            </a>
+        </div>
+        <div class="mt-auto border-t border-white/10 pt-xl">
+            <div class="bg-gradient-to-r from-primary/10 to-transparent p-md rounded-xl border border-primary/20 flex flex-col gap-xs">
+                <div class="flex items-center gap-sm text-primary font-bold text-sm">
+                    <span class="material-symbols-outlined text-[16px]">bolt</span>
+                    Watsonx AI
+                </div>
+                <p class="text-xs text-on-surface-variant leading-relaxed">Powered by IBM Granite-3-8b-instruct</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-[280px] flex flex-col min-h-screen">
+        <header class="bg-[#09090b]/40 backdrop-blur-2xl sticky top-0 z-50 border-b border-white/5 flex justify-between items-center h-20 px-2xl">
+            <h2 class="text-2xl font-bold text-white tracking-tight">Upload Project</h2>
+        </header>
+
+        <main class="flex-1 p-xl">
+            <!-- Upload Section -->
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-2xl relative">
+                    <div class="absolute -top-10 -left-10 w-48 h-48 bg-primary/20 rounded-full blur-[80px] pointer-events-none"></div>
+                    <h1 class="text-5xl font-black mb-md text-transparent bg-clip-text bg-gradient-to-r from-white to-white/60 tracking-tight">Generate AI-Powered Tests</h1>
+                    <p class="text-xl text-on-surface-variant/80 font-medium">Upload your project and let IBM Bob AI create comprehensive test suites with auto-fix capabilities</p>
+                </div>
+
+                <!-- Upload Methods -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-xl mb-xl">
+                    <button onclick="selectUploadMethod('file')" id="btn-file" class="upload-method-btn relative overflow-hidden bg-surface-container-lowest/40 backdrop-blur-xl border border-white/10 p-xl rounded-2xl hover:border-primary hover:shadow-[0_0_30px_-5px_rgba(207,188,255,0.3)] transition-all duration-300 group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <span class="material-symbols-outlined text-primary text-[56px] mb-md relative z-10 drop-shadow-md">upload_file</span>
+                        <h3 class="text-xl font-bold mb-xs relative z-10 text-white">Upload File</h3>
+                        <p class="text-sm text-on-surface-variant relative z-10">Single file or ZIP archive</p>
+                    </button>
+                    <button onclick="selectUploadMethod('folder')" id="btn-folder" class="upload-method-btn relative overflow-hidden bg-surface-container-lowest/40 backdrop-blur-xl border border-white/10 p-xl rounded-2xl hover:border-primary hover:shadow-[0_0_30px_-5px_rgba(207,188,255,0.3)] transition-all duration-300 group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[56px] mb-md relative z-10 drop-shadow-md transition-colors">folder</span>
+                        <h3 class="text-xl font-bold mb-xs relative z-10 text-white">Upload Folder</h3>
+                        <p class="text-sm text-on-surface-variant relative z-10">Entire project directory</p>
+                    </button>
+                    <button onclick="selectUploadMethod('github')" id="btn-github" class="upload-method-btn relative overflow-hidden bg-surface-container-lowest/40 backdrop-blur-xl border border-white/10 p-xl rounded-2xl hover:border-primary hover:shadow-[0_0_30px_-5px_rgba(207,188,255,0.3)] transition-all duration-300 group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[56px] mb-md relative z-10 drop-shadow-md transition-colors">code</span>
+                        <h3 class="text-xl font-bold mb-xs relative z-10 text-white">GitHub Repo</h3>
+                        <p class="text-sm text-on-surface-variant relative z-10">Import from repository</p>
+                    </button>
+                </div>
+
+                <!-- File Upload Area -->
+                <div id="upload-area-file" class="upload-area">
+                    <div class="drop-zone bg-surface-container-lowest/20 backdrop-blur-sm border-2 border-dashed border-white/10 rounded-3xl p-3xl text-center hover:border-primary/50 transition-colors relative overflow-hidden" id="dropZone">
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+                        <span class="material-symbols-outlined text-primary text-[72px] mb-lg drop-shadow-[0_0_15px_rgba(207,188,255,0.4)]">cloud_upload</span>
+                        <h3 class="text-3xl font-bold mb-md text-white">Drop your file here</h3>
+                        <p class="text-on-surface-variant mb-xl text-lg">or click to browse from your computer</p>
+                        <input type="file" id="fileInput" class="hidden" accept=".zip,.js,.ts,.py,.jsx,.tsx">
+                        <button onclick="document.getElementById('fileInput').click()" class="bg-gradient-to-r from-primary to-inverse-primary text-white font-semibold px-2xl py-lg rounded-xl hover:shadow-[0_0_20px_rgba(207,188,255,0.4)] hover:-translate-y-1 transition-all">
+                            Choose File
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Folder Upload Area -->
+                <div id="upload-area-folder" class="upload-area hidden">
+                    <div class="bg-surface-container-lowest/20 backdrop-blur-sm border-2 border-dashed border-white/10 rounded-3xl p-3xl text-center hover:border-primary/50 transition-colors relative overflow-hidden">
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+                        <span class="material-symbols-outlined text-primary text-[72px] mb-lg drop-shadow-[0_0_15px_rgba(207,188,255,0.4)]">folder_open</span>
+                        <h3 class="text-3xl font-bold mb-md text-white">Select a folder</h3>
+                        <p class="text-on-surface-variant mb-xl text-lg">Upload an entire project directory</p>
+                        <input type="file" id="folderInput" class="hidden" webkitdirectory directory multiple>
+                        <button onclick="document.getElementById('folderInput').click()" class="bg-gradient-to-r from-primary to-inverse-primary text-white font-semibold px-2xl py-lg rounded-xl hover:shadow-[0_0_20px_rgba(207,188,255,0.4)] hover:-translate-y-1 transition-all">
+                            Choose Folder
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GitHub Upload Area -->
+                <div id="upload-area-github" class="upload-area hidden">
+                    <div class="bg-surface-container-lowest/40 backdrop-blur-xl border border-white/10 rounded-3xl p-2xl shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+                        <h3 class="text-2xl font-bold mb-lg text-white">Import from GitHub</h3>
+                        <div class="flex gap-md">
+                            <input type="text" id="githubUrl" placeholder="https://github.com/username/repo" class="flex-1 bg-surface-container-lowest/50 border border-white/10 rounded-xl px-xl py-lg text-white placeholder:text-white/30 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+                            <button onclick="uploadGithub()" class="bg-gradient-to-r from-primary to-inverse-primary text-white font-semibold px-xl py-lg rounded-xl hover:shadow-[0_0_20px_rgba(207,188,255,0.4)] hover:-translate-y-1 transition-all whitespace-nowrap">
+                                Import Repository
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configuration -->
+                <div id="config-section" class="hidden mt-2xl bg-surface-container-lowest/40 backdrop-blur-xl border border-white/10 rounded-3xl p-2xl shadow-2xl relative overflow-hidden">
+                    <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-primary/5 to-transparent pointer-events-none"></div>
+                    <h3 class="text-2xl font-bold mb-xl text-white">Test Configuration</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-xl relative z-10">
+                        <div class="flex flex-col gap-sm">
+                            <label class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Test Framework</label>
+                            <select id="framework" class="w-full bg-surface-container-lowest/50 border border-white/10 rounded-xl px-lg py-md text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all appearance-none cursor-pointer">
+                                <option value="jest">Jest</option>
+                                <option value="vitest">Vitest</option>
+                                <option value="mocha">Mocha</option>
+                                <option value="pytest">Pytest</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-sm">
+                            <label class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Coverage Target (%)</label>
+                            <input type="number" id="coverage" value="85" min="0" max="100" class="w-full bg-surface-container-lowest/50 border border-white/10 rounded-xl px-lg py-md text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+                        </div>
+                        <div class="flex flex-col gap-sm">
+                            <label class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Max Iterations</label>
+                            <input type="number" id="maxIterations" value="5" min="1" max="10" class="w-full bg-surface-container-lowest/50 border border-white/10 rounded-xl px-lg py-md text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+                        </div>
+                        <div class="flex flex-col gap-sm">
+                            <label class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Max Files</label>
+                            <input type="number" id="maxFiles" value="10" min="1" max="50" class="w-full bg-surface-container-lowest/50 border border-white/10 rounded-xl px-lg py-md text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+                        </div>
+                    </div>
+                    <div class="mt-xl flex items-center gap-md relative z-10 p-md bg-white/5 rounded-xl border border-white/5 w-max">
+                        <input type="checkbox" id="autoFix" checked class="w-5 h-5 rounded border-white/20 bg-black/20 text-primary focus:ring-primary focus:ring-offset-0 cursor-pointer">
+                        <label for="autoFix" class="text-sm font-medium text-white cursor-pointer">Enable Auto-Fix Loop (Recommended)</label>
+                    </div>
+                    <button onclick="startGeneration()" class="relative z-10 mt-2xl bg-gradient-to-r from-primary to-emerald-400 text-black font-black px-xl py-xl rounded-2xl hover:shadow-[0_0_30px_rgba(207,188,255,0.4)] hover:-translate-y-1 transition-all duration-300 w-full text-xl flex items-center justify-center gap-md group">
+                        <span class="material-symbols-outlined text-[28px] group-hover:rotate-12 transition-transform">model_training</span>
+                        Generate Tests with IBM Bob AI
+                    </button>
+                </div>
+
+                <!-- Status Messages -->
+                <div id="status-message" class="hidden mt-lg p-lg rounded-lg"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Beautiful Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[99999] flex flex-col items-center justify-center hidden">
+        <div class="bg-surface-container-lowest/60 backdrop-blur-xl border border-white/10 p-2xl rounded-3xl flex flex-col items-center max-w-sm text-center shadow-2xl">
+            <div class="relative w-20 h-20 mb-xl">
+                <div class="absolute inset-0 rounded-full border-4 border-white/5"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-t-primary animate-spin"></div>
+            </div>
+            <h3 class="text-2xl font-black text-white mb-sm">Processing Project</h3>
+            <p id="loadingMessage" class="text-on-surface-variant text-sm">Filtering and uploading files. Please do not close this window...</p>
+        </div>
+    </div>
+
+    <script src="upload.js"></script>
+</body>
+</html>
